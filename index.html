@@ -27,7 +27,21 @@
 <main>
   <h1>Learn. Compete. Build.</h1>
   <p>PRISM is a management club for students who want practice with real business problems.</p>
-
+<div id="intro" style="position:fixed; inset:0; z-index:999; background:#000; transition:opacity 1.5s;">
+  <video id="introVideo" src="intro.mp4.mp4" autoplay muted playsinline style="width:100%; height:100%; object-fit:cover;"></video>
+  <button id="skip" style="position:absolute; right:20px; bottom:20px;">Skip</button>
+</div>
+<script>
+  const intro = document.getElementById("intro");
+  const introVideo = document.getElementById("introVideo");
+  function closeIntro() {
+    intro.style.opacity = "0";
+    setTimeout(() => intro.remove(), 1500);
+  }
+  introVideo.addEventListener("playing", () => setTimeout(closeIntro, 5000), { once: true });
+  setTimeout(closeIntro, 8000);
+  document.getElementById("skip").onclick = closeIntro;
+</script>
   <div id="guest">
     <button id="login">Continue with Google</button>
     <p>New here? This also creates your account.</p>
